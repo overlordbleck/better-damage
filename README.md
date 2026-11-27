@@ -23,6 +23,7 @@ Clients cannot change server policy through their local console.
 | `better_damage_players` | `1` | 0 disables scaling for players; 1 enables it |
 | `better_damage_npcs` | `1` | 0 disables scaling for NPCs; 1 enables it |
 | `better_damage_prefer_higher_damage` | `1` | 0 uses the original hit group; 1 checks for a higher multiplier |
+| `better_damage_average_multipliers` | `0` | 0 disables averaging; 1 averages distinct intersected body hit groups, overriding highest-multiplier selection |
 | `better_damage_head` | `2` | 0–10 multiplier |
 | `better_damage_chest` | `1` | 0–10 multiplier |
 | `better_damage_stomach` | `1` | 0–10 multiplier |
