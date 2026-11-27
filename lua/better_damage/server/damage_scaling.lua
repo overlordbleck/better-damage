@@ -7,7 +7,7 @@ local npcsEnabled = CreateConVar( "better_hitreg_npcs", "1", FCVAR_ARCHIVE,
 local preferHigherDamage = CreateConVar( "better_hitreg_prefer_higher_damage", "1", FCVAR_ARCHIVE,
     "Prefer a higher damage hit group along the bullet path through the same target.", 0, 1 )
 
-local selectHitGroup = include( "better_hitreg/server/hitgroup_selection.lua" )
+local selectHitGroup = include( "better_damage/server/hitgroup_selection.lua" )
 
 local hitGroups = {
     [HITGROUP_HEAD] = { name = "head", default = "2" },
