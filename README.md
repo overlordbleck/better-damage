@@ -1,4 +1,4 @@
-# Better Hitreg
+# Better Damage
 
 A server-side Garry's Mod addon that scales damage by the body part hit on players and NPCs.
 Arms and legs use a `0.25` multiplier and heads use `2` by default; chest and stomach use `1`.
