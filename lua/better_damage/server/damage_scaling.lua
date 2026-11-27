@@ -1,10 +1,10 @@
-local enabled = CreateConVar( "better_hitreg_enabled", "1", FCVAR_ARCHIVE,
-    "Enable Better Hitreg damage scaling.", 0, 1 )
-local playersEnabled = CreateConVar( "better_hitreg_players", "1", FCVAR_ARCHIVE,
-    "Apply Better Hitreg damage scaling to players.", 0, 1 )
-local npcsEnabled = CreateConVar( "better_hitreg_npcs", "1", FCVAR_ARCHIVE,
-    "Apply Better Hitreg damage scaling to NPCs.", 0, 1 )
-local preferHigherDamage = CreateConVar( "better_hitreg_prefer_higher_damage", "1", FCVAR_ARCHIVE,
+local enabled = CreateConVar( "better_damage_enabled", "1", FCVAR_ARCHIVE,
+    "Enable Better Damage damage scaling.", 0, 1 )
+local playersEnabled = CreateConVar( "better_damage_players", "1", FCVAR_ARCHIVE,
+    "Apply Better Damage damage scaling to players.", 0, 1 )
+local npcsEnabled = CreateConVar( "better_damage_npcs", "1", FCVAR_ARCHIVE,
+    "Apply Better Damage damage scaling to NPCs.", 0, 1 )
+local preferHigherDamage = CreateConVar( "better_damage_prefer_higher_damage", "1", FCVAR_ARCHIVE,
     "Prefer a higher damage hit group along the bullet path through the same target.", 0, 1 )
 
 local selectHitGroup = include( "better_damage/server/hitgroup_selection.lua" )
@@ -22,7 +22,7 @@ local hitGroups = {
 local multipliers = {}
 
 for hitGroup, settings in pairs( hitGroups ) do
-    multipliers[hitGroup] = CreateConVar( "better_hitreg_" .. settings.name, settings.default, FCVAR_ARCHIVE,
+    multipliers[hitGroup] = CreateConVar( "better_damage_" .. settings.name, settings.default, FCVAR_ARCHIVE,
         "Additional damage multiplier for " .. settings.name .. " hits (0-10; 1 leaves damage unchanged).", 0, 10 )
 end
 
