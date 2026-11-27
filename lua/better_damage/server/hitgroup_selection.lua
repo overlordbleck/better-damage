@@ -19,23 +19,23 @@ local function intersectsHitbox( target, hitbox, hitboxSet, rayStart, rayEnd )
     return util.IntersectRayWithOBB( localStart, localEnd - localStart, origin, angles, mins, maxs ) ~= nil
 end
 
-return function( target, hitGroup, rayStart, direction, maxDistance, getMultiplier )
+return function( target, hitGroup, rayStart, direction, maxDistance, getMultiplier, average )
     -- Head damage requires an original head hit, which must also keep its own multiplier.
-    if hitGroup == HITGROUP_HEAD then return hitGroup end
+    if hitGroup == HITGROUP_HEAD then return hitGroup, getMultiplier( hitGroup ) end
 
     local bestGroup = hitGroup
     local bestScale = getMultiplier( hitGroup )
-    if not direction or direction:LengthSqr() == 0 then return bestGroup end
+    if not direction or direction:LengthSqr() == 0 then return bestGroup, bestScale end
 
     local hitboxSet = target:GetHitboxSet()
-    if not hitboxSet then return bestGroup end
+    if not hitboxSet then return bestGroup, bestScale end
 
     local count = target:GetHitBoxCount( hitboxSet ) or 0
-    if count == 0 then return bestGroup end
+    if count == 0 then return bestGroup, bestScale end
 
     local distance = target:BoundingRadius() * 2
     if maxDistance then distance = math.min( distance, maxDistance ) end
-    if distance <= 0 then return bestGroup end
+    if distance <= 0 then return bestGroup, bestScale end
 
     -- Continue through this target only, stopping at world geometry or another solid entity.
     local obstruction = util.TraceLine( {
@@ -44,17 +44,30 @@ return function( target, hitGroup, rayStart, direction, maxDistance, getMultipli
         mask = MASK_SHOT,
         filter = target,
     } )
-    if obstruction.StartSolid then return bestGroup end
+    if obstruction.StartSolid then return bestGroup, bestScale end
+
+    local seen = { [hitGroup] = true }
+    local totalScale = bestScale
+    local groupCount = 1
 
     for hitbox = 0, count - 1 do
         local candidate = target:GetHitBoxHitGroup( hitbox, hitboxSet )
         local scale = getMultiplier( candidate )
-        if candidate ~= HITGROUP_HEAD and scale and scale > bestScale
+        if candidate ~= HITGROUP_HEAD and scale and not seen[candidate]
+            and ( average or scale > bestScale )
             and intersectsHitbox( target, hitbox, hitboxSet, rayStart, obstruction.HitPos ) then
-            bestGroup = candidate
-            bestScale = scale
+            seen[candidate] = true
+            totalScale = totalScale + scale
+            groupCount = groupCount + 1
+
+            if scale > bestScale then
+                bestGroup = candidate
+                bestScale = scale
+            end
         end
     end
 
-    return bestGroup
+    if average then return hitGroup, totalScale / groupCount end
+
+    return bestGroup, bestScale
 end
