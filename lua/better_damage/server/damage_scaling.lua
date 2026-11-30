@@ -4,11 +4,6 @@ local playersEnabled = CreateConVar( "better_damage_players", "1", FCVAR_ARCHIVE
     "Apply Better Damage damage scaling to players.", 0, 1 )
 local npcsEnabled = CreateConVar( "better_damage_npcs", "1", FCVAR_ARCHIVE,
     "Apply Better Damage damage scaling to NPCs.", 0, 1 )
-local preferHigherDamage = CreateConVar( "better_damage_prefer_higher_damage", "1", FCVAR_ARCHIVE,
-    "Prefer a higher damage hit group along the bullet path through the same target.", 0, 1 )
-
-local averageMultipliers = CreateConVar( "better_damage_average_multipliers", "0", FCVAR_ARCHIVE,
-    "Average distinct intersected body hit groups instead of preferring the highest multiplier.", 0, 1 )
 
 local selectHitGroup = include( "better_damage/server/hitgroup_selection.lua" )
 
@@ -42,11 +37,10 @@ end
 
 local function scaleDamage( target, hitGroup, damageInfo, rayStart, direction, maxDistance )
     local scale = getMultiplier( hitGroup ) or 1
-    local average = averageMultipliers:GetBool()
-    if ( average or preferHigherDamage:GetBool() ) and damageInfo:IsBulletDamage() and multipliers[hitGroup] then
+    if damageInfo:IsBulletDamage() and multipliers[hitGroup] then
         local _
         _, scale = selectHitGroup(
-            target, hitGroup, rayStart, direction, maxDistance, getMultiplier, average
+            target, hitGroup, rayStart, direction, maxDistance, getMultiplier
         )
     end
 
