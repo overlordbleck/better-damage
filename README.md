@@ -11,6 +11,7 @@ All settings are archived server ConVars and apply on the next hit. Multipliers 
 | ConVar name | Description | Default value |
 | --- | --- | --- |
 | `better_damage_enabled` | Enable damage scaling (`0` disables, `1` enables). | `1` |
+| `better_damage_debug` | Enable debug prints in the server console. This is not archived, you will need to enable per session. (`0` disables, `1` enables) | `0` |
 | `better_damage_players` | Enable scaling for players (`0` disables, `1` enables). | `1` |
 | `better_damage_npcs` | Enable scaling for NPCs (`0` disables, `1` enables). | `1` |
 | `better_damage_head` | Head multiplier (`0`–`10`). | `2` |
